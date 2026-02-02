@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hiprobe-vad"
+version = "0.1.0"
+description = "HiProbe-VAD: Tuning-free video anomaly detection via hidden-state probing in MLLMs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "HiProbe-VAD Authors" }
+]
+keywords = ["video", "anomaly", "MLLM", "LLM", "VAD", "HiProbe"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License"
+]
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "transformers>=4.41",
+  "decord>=0.6.0",
+  "opencv-python>=4.9",
+  "pillow>=10.0",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+  "tqdm>=4.66",
+  "pyyaml>=6.0",
+  "matplotlib>=3.7"
+]
+
+[project.scripts]
+hiprobe-dlsp = "hiprobe_vad.cli:run_dlsp"
+hiprobe-train = "hiprobe_vad.cli:train_scorer"
+hiprobe-infer = "hiprobe_vad.cli:infer_video"
+hiprobe-extract = "hiprobe_vad.cli:extract_features"
+hiprobe-eval = "hiprobe_vad.cli:evaluate_results"
+
+[tool.setuptools]
+packages = ["hiprobe_vad", "hiprobe_vad.models", "hiprobe_vad.utils", "hiprobe_vad.io", "hiprobe_vad.config"]

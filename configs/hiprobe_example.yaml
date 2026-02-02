@@ -1,0 +1,45 @@
+model:
+  backend: internvl
+  model_path: /path/to/InternVL
+  device: cuda
+  dtype: bfloat16
+  image_size: 448
+  segment_frames: 24
+  keyframes: 8
+  prompt: "Describe the video and answer: is there any anomaly?"
+  explain_prompt: "Describe the anomalous event in detail."
+  internvl_max_tiles: 1
+  internvl_use_thumbnail: true
+  conv_mode: null
+  target_layer: null
+
+data:
+  manifest_path: /path/to/manifest.jsonl
+  video_root: /path/to/videos
+  label_key: label
+  path_key: video
+  normal_label: N
+  anomaly_label: A
+  subset_percent: 0.01
+  seed: 42
+
+dlsp:
+  num_layers: 32
+  num_bins: 100
+
+scorer:
+  max_iter: 1000
+  solver: lbfgs
+  C: 1.0
+  class_weight: null
+
+localization:
+  gaussian_kernel_size: 9
+  gaussian_sigma: 0.4
+  kappa: 0.2
+  min_duration_seconds: 0.0
+
+output:
+  output_dir: ./outputs
+  activations_dir: ./outputs/activations
+  plots_dir: ./outputs/plots
